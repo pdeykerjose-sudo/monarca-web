@@ -40,4 +40,58 @@ b.removeAttribute("aria-disabled");
 actualizarContador();
 setInterval(actualizarContador,1000);
 </script>
+
+<!-- MONARCA_SCROLL_V1 -->
+<style>
+html {
+    scroll-behavior: smooth;
+}
+.monarca-reveal {
+    opacity: 0;
+    translate: 0 35px;
+    transition: opacity .8s ease, translate .8s ease;
+}
+.monarca-reveal.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+article {
+    transition: transform .3s ease;
+}
+@media (hover: hover) {
+    article:hover {
+        transform: translateY(-5px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .monarca-reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}
+</style>
+
+<script>
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {threshold: 0.08});
+
+    document.querySelectorAll(
+        'section h2, section article, section img'
+    ).forEach(el => {
+        if (el.getBoundingClientRect().top > window.innerHeight) {
+            el.classList.add('monarca-reveal');
+            observer.observe(el);
+        }
+    });
+}
+</script>
 </body></html>
