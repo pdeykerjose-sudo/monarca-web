@@ -123,4 +123,36 @@ img {
 })();
 </script>
 
+
+<style>
+#monarca-player {
+ position: fixed;
+ bottom: 20px;
+ right: 15px;
+ z-index: 9999;
+ background: #151515;
+ border: 1px solid #c9a34e;
+ border-radius: 16px;
+ padding: 12px;
+ color: white;
+ box-shadow: 0 5px 25px #0008;
+}
+#monarca-player audio {
+ width: 240px;
+ max-width: 70vw;
+ height: 35px;
+}
+#monarca-player small {
+ display: block;
+ color: #e4bd65;
+ margin-bottom: 8px;
+}
+</style>
+
+<div id="monarca-player">
+ <small>♫ MONARCA RADIO</small>
+ <audio controls loop preload="none">
+  <source src="assets/music/monarca.mp3" type="audio/mpeg">
+ </audio>
+</div>
 </body></html>
