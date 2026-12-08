@@ -128,4 +128,17 @@ img {
   <source src="assets/music/monarca.mp3" type="audio/mpeg">
  </audio>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".monarca-download").forEach(function(android) {
+    const pc = document.createElement("a");
+    pc.className = "btn monarca-pc-download";
+    pc.href = "https://github.com/pdeykerjose-sudo/monarca-web/releases/download/v1.0.1-pc/Monarca-Roleplay-Setup-1.0.1.exe";
+    pc.textContent = "↓ Descargar para PC (Windows)";
+    pc.style.margin = "8px";
+    android.insertAdjacentElement("afterend", pc);
+  });
+});
+</script>
 </body></html>
