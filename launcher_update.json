@@ -1,6 +1,6 @@
 {
-  "update": false,
-  "version": "1.1.0",
-  "update_url": "",
-  "sha256": ""
+  "update": true,
+  "version": "1.1.1",
+  "update_url": "https://github.com/pdeykerjose-sudo/monarca-web/releases/download/launcher-v1.1.1/Monarca-Launcher-1.1.1.apk",
+  "sha256": "c4b3a829b13913140f6533c97cb0610c9c772f48b19d94b21c80da7701452505"
 }
