@@ -2,11 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808"><meta name="description" content="Baixe o launcher Android do projeto Carioca Brasil.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080808"><meta name="description" content="Baixe o launcher Android do projeto Carioca Brasil.">
 <link rel="stylesheet" href="carioca/carioca.css"><title>Carioca Brasil | Download</title>
+<style>[hidden]{display:none!important}.header{position:relative}.top-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);background:#e8cf91;color:#111;font-weight:800;padding:10px 18px;border-radius:8px;text-decoration:none}
+@media(max-width:560px){.header{justify-content:flex-start!important}}
+.shop{padding:40px 0;text-align:center}.box{max-width:400px;margin:auto;background:#141412;border:1px solid #2c2c28;border-radius:14px;padding:24px}
+.shop input{box-sizing:border-box;width:100%;font:inherit;padding:13px;border-radius:8px;border:1px solid #44443e;background:#080808;color:#fff}
+.shop button,dialog button{font:inherit;font-weight:800;background:#e8cf91;color:#111;border:0;border-radius:8px;padding:12px 18px;margin-top:10px;cursor:pointer}
+#packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.pack{background:#141412;border:1px solid #2c2c28;border-radius:14px;padding:18px}
+dialog{background:#141412;color:#fff;border:1px solid #2c2c28;border-radius:14px;max-width:340px}dialog::backdrop{background:#000b}</style>
 </head>
 <body>
-<header><div class="shell header"><a class="brand" href="index.html" aria-label="Carioca Brasil, início">CARIOCA <span>BRASIL</span></a></div></header>
+<header><div class="shell header"><a class="brand" href="index.html" aria-label="Carioca Brasil, início">CARIOCA <span>BRASIL</span></a><a class="top-btn" href="#recargar">Recargar</a></div></header>
 <main>
 <section class="launch shell" id="download">
 <div class="cr-mark" role="img" aria-label="Logotipo CR com coroa"></div>
@@ -20,5 +27,46 @@
 </div>
 </section>
 <section class="shell notice"><h2>Aviso importante</h2><p>O serviço pode apresentar desconexões e interrupções temporárias. Caso encontre um erro, registre o problema e envie um vídeo à equipe de suporte do projeto.</p></section>
+<section class="shell shop" lang="es" id="login" hidden>
+<form class="box" id="form">
+<h2>Recargar coins</h2><p>Modo de prueba: no se realizan cobros. Ingresa un UID de prueba para continuar.</p>
+
+<input id="uid" pattern="[A-Za-z0-9_\-]{1,128}" maxlength="128" placeholder="Tu UID" autocomplete="off" required>
+<button class="btn">Continuar</button>
+<details><summary>¿Dónde encuentro mi UID?</summary><p>Entra al juego y escribe /uid en el chat.</p></details>
+</form>
+</section>
+<section class="shell shop" lang="es" id="tienda" hidden>
+<h2>Elige tu paquete</h2>
+<p>Recarga para el UID <strong id="who"></strong>. <button type="button" id="change">Cambiar UID</button></p>
+<div id="packs"></div>
+</section>
 </main><footer class="shell">© 2026 Carioca Brasil · Projeto em desenvolvimento</footer>
+<dialog id="pay">
+<h2>Resumen</h2><p id="detail"></p>
+<p>Los pagos todavía no están activos. No se ha cobrado nada.</p>
+<form method="dialog"><button class="btn">Cerrar</button></form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+let uid="";
+// Solo para mostrar: el servidor debe definir los precios reales al cobrar
+[[100,30000],[200,60000],[400,80000],[500,100000],[600,130000]].forEach(([c,p])=>{
+  const price="$"+p.toLocaleString("es-CO")+" COP";
+  const d=document.createElement("div");d.className="pack";
+  d.innerHTML=`<h3>${c} Coins</h3><button class="btn">${price}</button>`;
+  d.querySelector("button").onclick=()=>{$("detail").textContent=`${c} Coins por ${price} para el UID ${uid}.`;$("pay").showModal()};
+  $("packs").append(d);
+});
+function route(){
+  const shop=location.hash==="#recargar";
+  document.querySelectorAll("main > :not(.shop)").forEach(e=>e.hidden=shop);
+  $("login").hidden=!shop||!!uid;
+  $("tienda").hidden=!shop||!uid;
+  $("who").textContent=uid;
+}
+$("form").onsubmit=e=>{e.preventDefault();uid=$("uid").value.trim();route()};
+$("change").onclick=()=>{uid="";route()};
+onhashchange=route;route();
+</script>
 </body></html>
